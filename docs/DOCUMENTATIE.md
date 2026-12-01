@@ -162,8 +162,23 @@ Aplicația web (`public/`) comunică cu API-ul REST Express (`/api/*`) și acope
 
 ### Metodologie verificare
 1. **Generare volum mare**: `npm run db:scale` adaugă 20.000 de vânzări și 40.000 de linii `sale_items`.
-2. **Comparație `EXPLAIN (ANALYZE, FORMAT JSON)`**: `npm run benchmark` măsoară timpii de execuție și tipul nodurilor din plan (`Seq Scan` vs `Index Scan` / `Bitmap Index Scan`) înainte și după `sql/indexes.sql`.
-3. **Load Test HTTP**: `npm run loadtest` simulează 25 de utilizatori concurenți care execută 250 de cereri autentificate pe rutele `/api/products`, `/api/reports/dashboard`, `/api/sales` și `/api/customers`, raportând throughput (`req/sec`), rata de erori și latențele `min / p50 / p95 / max`.
+2. **Comparație `EXPLAIN (ANALYZE, FORMAT JSON)`**: `npm run benchmark` măsoară timpii de execuție și tipul nodurilor din plan (`Seq Scan` vs `Index Scan` / `Nested Loop`) înainte și după `sql/indexes.sql`.
+3. **Load Test HTTP**: `npm run loadtest` simulează cereri concurente autentificate pe rutele `/api/products`, `/api/reports/dashboard`, `/api/sales` și `/api/customers`, raportând throughput (`req/sec`), rata de erori și latențele `min / p50 / p95 / max`.
+
+### Rezultate măsurate pe Supabase (20.300 vânzări, 40.600 linii `sale_items`)
+
+| Interogare | Înainte de indecși | După `sql/indexes.sql` | Accelerare |
+|---|---|---|---|
+| `Q1: Vanzari ultimele 7 zile` | `4.462 ms` (`Limit`) | `0.154 ms` (`Limit`) | **28.97x** |
+| `Q2: Detalii bonuri + linii (JOIN)` | `10.529 ms` (`Hash Join`) | `0.642 ms` (`Nested Loop`) | **16.40x** |
+| `Q3: Datorii clienti pe caiet (v_customer_credit)` | `2.803 ms` (`Sort`) | `1.612 ms` (`Sort`) | **1.74x** |
+| `Q4: Top produse (product_sales_stats 30 zile)` | `15.831 ms` (`Limit`) | `11.200 ms` (`Limit`) | **1.41x** |
+
+**Load Test HTTP concurent (`15` clienți concurenți, `120` cereri spre Supabase):**
+- Erori HTTP: **0** (`0%`)
+- Durată totală: **2258.5 ms**
+- Throughput: **53.13 req/sec**
+- Latență: `min = 127.2 ms`, `p50 = 202.7 ms`, `p95 = 708.1 ms`, `max = 871.8 ms`
 
 ---
 
