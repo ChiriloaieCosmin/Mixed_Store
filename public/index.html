@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magazin Mixt Rural - Sistem de Gestiune (BD2)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Ecran Login -->
+  <div id="login-screen" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-badge">BD2</div>
+        <div>
+          <h1>Magazin Mixt Rural</h1>
+          <p>Sistem de gestiune stocuri, casierie și caiet datorii</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <div class="field">
+          <label for="login-username">Utilizator</label>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="ex. admin" />
+        </div>
+        <div class="field">
+          <label for="login-password">Parolă</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••" />
+        </div>
+        <div id="login-error" class="alert alert-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Autentificare</button>
+      </form>
+
+      <div class="demo-accounts">
+        <p class="demo-title">Conturi demo (Etapa 3 - 3 roluri):</p>
+        <div class="demo-grid">
+          <button type="button" class="demo-btn" data-user="admin" data-pass="admin123">
+            <strong>admin</strong>
+            <span>Proprietar (acces total)</span>
+          </button>
+          <button type="button" class="demo-btn" data-user="vanzator" data-pass="vanzator123">
+            <strong>vanzator</strong>
+            <span>Casierie &amp; Caiet</span>
+          </button>
+          <button type="button" class="demo-btn" data-user="gestionar" data-pass="gestionar123">
+            <strong>gestionar</strong>
+            <span>Stocuri &amp; Recepții</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aplicatia principala -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">BD2</div>
+        <div>
+          <div class="sidebar-title">Magazin Rural</div>
+          <div class="sidebar-subtitle">Supabase + PostgreSQL</div>
+        </div>
+      </div>
+
+      <nav id="nav-menu" class="nav-menu"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div id="user-name" class="user-name"></div>
+          <div id="user-role" class="role-badge"></div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-full">Deconectare</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Dashboard</h2>
+          <p id="page-subtitle" class="muted"></p>
+        </div>
+        <div id="topbar-actions"></div>
+      </header>
+
+      <div id="toast" class="toast hidden"></div>
+      <section id="view-container" class="view-container"></section>
+    </main>
+  </div>
+
+  <!-- Modal reutilizabil -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Titlu</h3>
+        <button id="modal-close" class="icon-btn" aria-label="Inchide">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

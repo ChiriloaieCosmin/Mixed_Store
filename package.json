@@ -1,0 +1,37 @@
+{
+  "name": "mixed-store-bd2",
+  "version": "1.0.0",
+  "description": "Sistem de gestiune pentru un magazin mixt din mediul rural (Baze de date avansate - Supabase / PostgreSQL)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:setup": "node scripts/setup-db.js",
+    "db:indexes": "node scripts/apply-indexes.js",
+    "db:scale": "node scripts/seed-scale.js",
+    "benchmark": "node scripts/benchmark.js",
+    "loadtest": "node scripts/loadtest.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "postgresql",
+    "supabase",
+    "express",
+    "inventory",
+    "pos",
+    "rural-store"
+  ],
+  "author": "Chiriloaie Cosmin",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "pdfkit": "^0.16.0",
+    "pg": "^8.13.1"
+  }
+}
