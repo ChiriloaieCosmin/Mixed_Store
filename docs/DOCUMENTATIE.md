@@ -107,6 +107,8 @@ erDiagram
 - `top_selling_products(p_days, p_limit)`, `slowest_selling_products(p_days, p_limit)`, `top_revenue_products(p_days, p_limit)`.
 
 ### Date inițiale (`fixtures.sql`)
+Fixtures-urile sunt introduse **automat la pornirea serviciului**: `src/server.js` apelează `bootstrapDatabase()` (`src/db/bootstrap.js`) înainte de `app.listen()`. Dacă tabela `users` nu există sau este goală, se rulează `schema.sql` + `fixtures.sql`; dacă există deja date, nu se modifică nimic. Variabila `FIXTURES_ON_START` (`auto` / `always` / `off`) controlează comportamentul.
+
 - **3 utilizatori** cu rolurile `admin`, `vanzator`, `gestionar` și hash-uri `bcrypt` reale.
 - **6 categorii** și **15 produse** (incluzând produse la kg fără cod de bare și 2 produse nevândute pentru testarea `slowest_selling_products`).
 - **4 clienți** cu limite de credit, **5 recepții de marfă**, **300 de vânzări** distribuite pe ultimele 45 de zile și **4 încasări pe caiet**.
@@ -163,7 +165,7 @@ Aplicația web (`public/`) comunică cu API-ul REST Express (`/api/*`) și acope
 ### Metodologie verificare
 1. **Generare volum mare**: `npm run db:scale` adaugă 20.000 de vânzări și 40.000 de linii `sale_items`.
 2. **Comparație `EXPLAIN (ANALYZE, FORMAT JSON)`**: `npm run benchmark` măsoară timpii de execuție și tipul nodurilor din plan (`Seq Scan` vs `Index Scan` / `Nested Loop`) înainte și după `sql/indexes.sql`.
-3. **Load Test HTTP**: `npm run loadtest` simulează cereri concurente autentificate pe rutele `/api/products`, `/api/reports/dashboard`, `/api/sales` și `/api/customers`, raportând throughput (`req/sec`), rata de erori și latențele `min / p50 / p95 / max`.
+3. **Load Test HTTP**: `npm run loadtest` simulează cereri concurente autentificate pe rutele `/api/products`, `/api/reports/dashboard`, `/api/sales` și `/api/customers`, raportând throughput (`req/sec`), rata de erori, codurile HTTP, latențele `min / medie / p50 / p95 / p99 / max` (global și pe fiecare endpoint) și o histogramă a latențelor. Rezultatul se salvează automat în `logs/loadtest_<data>.txt`.
 
 ### Rezultate măsurate pe Supabase (20.300 vânzări, 40.600 linii `sale_items`)
 

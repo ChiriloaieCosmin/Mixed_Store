@@ -25,8 +25,11 @@ proiectBD2/
 │   ├── seed-scale.js        # Generează 20.000 vânzări pentru testare de performanță
 │   ├── benchmark.js         # Compară EXPLAIN ANALYZE înainte și după indecși
 │   └── loadtest.js          # Load test HTTP concurent pe API
+├── logs/                    # Log-urile load test-ului (generate de npm run loadtest)
 ├── tests/app.test.js        # Teste automate Node test runner
-└── docs/DOCUMENTATIE.md     # Documentația completă pentru Etapele 0–6
+├── docs/DOCUMENTATIE.md     # Documentația completă pentru Etapele 0–6
+├── docs/AI_LOG.md           # Jurnalul utilizării AI în dezvoltare
+└── docs/INTREBARI_PREZENTARE.md # Întrebări și răspunsuri pentru susținere
 ```
 
 ---
@@ -45,7 +48,9 @@ cp .env.example .env
 ```
 
 ### 3. Inițializare bază de date (Schema + Fixtures)
-Poți rula automat din terminal:
+**Automat la pornire:** la `npm start`, serverul verifică baza de date și, dacă este goală, rulează singur `schema.sql` + `fixtures.sql` (`src/db/bootstrap.js`). Comportamentul se controlează cu `FIXTURES_ON_START=auto|always|off` în `.env`.
+
+Manual, din terminal:
 ```bash
 npm run db:setup
 ```
