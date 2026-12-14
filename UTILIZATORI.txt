@@ -1,0 +1,11 @@
+UTILIZATORI DE TEST - Sistem Gestiune Magazin Mixt Rural
+=========================================================
+
+Conturile sunt create automat la pornirea serverului (fixtures.sql).
+Parolele sunt stocate in baza de date doar ca hash bcrypt.
+
+Rol         Utilizator   Parola          Acces
+----------  -----------  --------------  ----------------------------------------------
+admin       admin        admin123        Acces complet: utilizatori, anulare vanzari, stergeri
+vanzator    vanzator     vanzator123     Casierie (POS), istoric vanzari, clienti & caiet, rapoarte
+gestionar   gestionar    gestionar123    Produse, categorii, receptii marfa, rapoarte

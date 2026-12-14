@@ -76,13 +76,6 @@ $('modal-backdrop').addEventListener('click', (e) => {
 });
 
 // ---------------- AUTH ----------------
-document.querySelectorAll('.demo-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    $('login-username').value = btn.dataset.user;
-    $('login-password').value = btn.dataset.pass;
-  });
-});
-
 $('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('login-error').classList.add('hidden');

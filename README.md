@@ -9,6 +9,7 @@ Aplicație web completă construită pe **PostgreSQL (Supabase)** și **Node.js 
 ```text
 proiectBD2/
 ├── schema.sql               # Etapa 1: 8 tabele, 3 view-uri, 4 funcții SQL
+├── UTILIZATORI.txt          # Conturile de test pentru cele 3 roluri
 ├── fixtures.sql             # Etapa 1 & 3: date demo (hash-uri bcrypt reale, 300 vânzări)
 ├── sql/
 │   └── indexes.sql          # Etapa 4: indecși pentru optimizare și EXPLAIN ANALYZE
@@ -62,7 +63,9 @@ npm start
 ```
 Deschide în browser: `http://localhost:3000`
 
-### Conturi demo (Etapa 3)
+### Conturi de test (Etapa 3)
+Lista se găsește și în [`UTILIZATORI.txt`](UTILIZATORI.txt).
+
 | Rol | Utilizator | Parolă | Permisiuni |
 |---|---|---|---|
 | `admin` | `admin` | `admin123` | Acces complet (inclusiv Utilizatori, Anulare vânzări, Ștergeri) |

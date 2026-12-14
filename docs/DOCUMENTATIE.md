@@ -121,7 +121,7 @@ Aplicația web (`public/`) comunică cu API-ul REST Express (`/api/*`) și acope
 
 | Pagină | Rută UI | Funcționalitate și Operații CRUD |
 |---|---|---|
-| **Autentificare** | `/login` | Formular de conectare + butoane rapide pentru conturile demo ale celor 3 roluri. |
+| **Autentificare** | `/login` | Formular de conectare (utilizator + parolă). Conturile de test pentru cele 3 roluri sunt în `UTILIZATORI.txt`. |
 | **Dashboard** | `Dashboard` | KPI-uri (încasări azi/30 zile, datorii pe caiet, alerte stoc minim) + tabele din funcțiile PostgreSQL (`top_selling_products`, `top_revenue_products`, `slowest_selling_products`, `v_low_stock`). |
 | **Casierie (POS)** | `Casierie (POS)` | Căutare produs după nume/cod bare, coș dinamic (`buc`/`kg`), selecție plată (`cash`, `card`, `credit`), validare limită credit client și scădere atomică a stocului cu `SELECT ... FOR UPDATE`. |
 | **Istoric Vânzări** | `Istoric Vânzări` | Listare bonuri, vizualizare detalii (`sale_items`), anulare vânzare cu restaurarea automată a stocului în tranzacție (`admin`). |
