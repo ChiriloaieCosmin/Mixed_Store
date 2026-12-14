@@ -29,8 +29,7 @@ proiectBD2/
 ├── tests/app.test.js        # Teste automate Node test runner
 ├── docs/DOCUMENTATIE.md     # Documentația completă pentru Etapele 0–6
 ├── docs/AI_LOG.md           # Jurnalul colaborării cu AI pe sesiuni de lucru
-├── docs/DECISION_LOG.md     # Deciziile de proiectare argumentate (D-01 … D-13)
-└── docs/INTREBARI_PREZENTARE.md # Întrebări și răspunsuri pentru susținere
+└── docs/DECISION_LOG.md     # Deciziile de proiectare argumentate (D-01 … D-13)
 ```
 
 ---
