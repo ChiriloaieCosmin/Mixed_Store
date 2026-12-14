@@ -28,7 +28,8 @@ proiectBD2/
 ├── logs/                    # Log-urile load test-ului (generate de npm run loadtest)
 ├── tests/app.test.js        # Teste automate Node test runner
 ├── docs/DOCUMENTATIE.md     # Documentația completă pentru Etapele 0–6
-├── docs/AI_LOG.md           # Jurnalul utilizării AI în dezvoltare
+├── docs/AI_LOG.md           # Jurnalul colaborării cu AI pe sesiuni de lucru
+├── docs/DECISION_LOG.md     # Deciziile de proiectare argumentate (D-01 … D-13)
 └── docs/INTREBARI_PREZENTARE.md # Întrebări și răspunsuri pentru susținere
 ```
 
